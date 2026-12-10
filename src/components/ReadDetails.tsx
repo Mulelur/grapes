@@ -6,7 +6,6 @@ import {
   Share,
   Bookmark,
   Clock,
-  User,
   Send,
   Image,
   Smile,

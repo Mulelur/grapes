@@ -1,5 +1,5 @@
 import React from "react";
-import { Bookmark, Calendar, User } from "lucide-react";
+import { Bookmark, Calendar } from "lucide-react";
 
 const BookmarksPage: React.FC = () => {
   const bookmarks = [
@@ -36,7 +36,7 @@ const BookmarksPage: React.FC = () => {
             <Bookmark className="text-purple-600" size={24} />
             <h2 className="text-xl font-semibold text-gray-900">Bookmarks</h2>
           </div>
-          <p className="text-gray-600">Posts you've saved for later</p>
+          <p className="text-gray-600">Posts you’ve saved for later</p>
         </div>
 
         <div className="flex gap-2 flex-col">

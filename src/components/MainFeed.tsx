@@ -1,14 +1,13 @@
 import React from "react";
-import { ChevronDown } from "lucide-react";
-import PostCard from "./PostCard";
+import { ChevronDown, Newspaper } from "lucide-react";
+import PostCard, { type Post } from "./PostCard";
 
 interface MainFeedProps {
-  onThreadClick: (thread: any) => void;
-  onItemClick: (item: string) => void;
+  onThreadClick: (post: Post) => void;
 }
 
-const MainFeed: React.FC = ({ onThreadClick, onItemClick }: MainFeedProps) => {
-  const posts = [
+const MainFeed: React.FC<MainFeedProps> = ({ onThreadClick }) => {
+  const posts: Post[] = [
     {
       author: {
         name: "Orange🧡Man👨",
@@ -49,28 +48,6 @@ const MainFeed: React.FC = ({ onThreadClick, onItemClick }: MainFeedProps) => {
         shares: 12,
       },
     },
-    {
-      author: {
-        name: "Ben Justman",
-        username: "BenJustman",
-        avatar:
-          "https://images.pexels.com/photos/2379004/pexels-photo-2379004.jpeg?auto=compress&cs=tinysrgb&w=200&h=200&dpr=2",
-        verified: true,
-      },
-      content:
-        "Which of these do you prefer?\n\n2023 Satoshi's Reserve is coming.",
-      timestamp: "23 hr.",
-      images: [
-        "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2",
-        "https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&dpr=2",
-      ],
-      stats: {
-        comments: 45,
-        reposts: 23,
-        likes: 78,
-        shares: 12,
-      },
-    },
   ];
 
   return (
@@ -84,16 +61,22 @@ const MainFeed: React.FC = ({ onThreadClick, onItemClick }: MainFeedProps) => {
         </div>
       </div>
 
-      <div className="p-6 overflow-y">
-        {posts.map((post, index) => (
-          <PostCard
-            key={index}
-            {...post}
-            Click={onThreadClick}
-            post={post}
-            onItemClick={onItemClick}
-          />
-        ))}
+      <div className="mx-auto max-w-3xl p-6">
+        {posts.length === 0 ? (
+          <div className="rounded-xl border border-dashed border-gray-300 bg-white py-16 text-center">
+            <Newspaper className="mx-auto mb-4 text-gray-400" size={48} />
+            <h3 className="mb-2 text-lg font-medium text-gray-900">
+              No posts yet
+            </h3>
+            <p className="text-gray-500">
+              Posts from people you follow will show up here.
+            </p>
+          </div>
+        ) : (
+          posts.map((post, index) => (
+            <PostCard key={index} post={post} onClick={onThreadClick} />
+          ))
+        )}
       </div>
     </div>
   );

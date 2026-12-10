@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import {
   ArrowLeft,
   MapPin,
@@ -9,18 +9,9 @@ import {
   UserPlus,
   MoreHorizontal,
 } from "lucide-react";
-import PostCard from "./PostCard";
+import PostCard, { type Post } from "./PostCard";
 
-interface UserProfileProps {
-  user: {
-    name: string;
-    username: string;
-    avatar: string;
-    verified?: boolean;
-  };
-}
-
-const UserProfile: React.FC<UserProfileProps> = () => {
+const UserProfile: React.FC = () => {
   const [isFollowing, setIsFollowing] = useState(false);
   const [activeTab, setActiveTab] = useState("posts");
   const navigate = useNavigate();
@@ -50,7 +41,7 @@ const UserProfile: React.FC<UserProfileProps> = () => {
       "https://images.pexels.com/photos/1323550/pexels-photo-1323550.jpeg?auto=compress&cs=tinysrgb&w=1200&h=400&dpr=2",
   };
 
-  const userPosts = [
+  const userPosts: Post[] = [
     {
       author: user,
       content:
@@ -96,17 +87,12 @@ const UserProfile: React.FC<UserProfileProps> = () => {
     setIsFollowing(!isFollowing);
   };
 
-  const handleMessage = () => {
-    // Handle message functionality
-    console.log("Message user");
-  };
-
   const onBack = () => {
-    navigate(-1);
+    navigate("/dashboard");
   };
 
   return (
-    <div className="flex-1 bg-gray-50">
+    <div className="min-h-screen bg-gray-50">
       {/* Header */}
       <div className="bg-white border-b border-gray-200 px-6 py-4">
         <div className="flex items-center space-x-4">
@@ -198,7 +184,6 @@ const UserProfile: React.FC<UserProfileProps> = () => {
                 <MoreHorizontal size={20} className="text-gray-600" />
               </button>
               <button
-                onClick={handleMessage}
                 className="p-2 border border-gray-300 rounded-full hover:bg-gray-50 transition-colors"
               >
                 <MessageCircle size={20} className="text-gray-600" />
@@ -242,7 +227,7 @@ const UserProfile: React.FC<UserProfileProps> = () => {
           {activeTab === "posts" && (
             <div className="space-y-4">
               {userPosts.map((post, index) => (
-                <PostCard key={index} {...post} />
+                <PostCard key={index} post={post} />
               ))}
             </div>
           )}
@@ -254,7 +239,7 @@ const UserProfile: React.FC<UserProfileProps> = () => {
                 No replies yet
               </h3>
               <p className="text-gray-500">
-                When {profileData.name} replies to posts, they'll show up here
+                When {profileData.name} replies to posts, they’ll show up here
               </p>
             </div>
           )}

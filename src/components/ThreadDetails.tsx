@@ -74,7 +74,7 @@ const ThreadDetails: React.FC<ThreadDetailsProps> = ({ thread, onBack }) => {
     e.preventDefault();
     if (comment.trim()) {
       const newComment = {
-        id: comments.length + 1,
+        id: Date.now(),
         author: {
           name: "You",
           username: "you",
@@ -101,8 +101,13 @@ const ThreadDetails: React.FC<ThreadDetailsProps> = ({ thread, onBack }) => {
   };
 
   const handleShare = () => {
-    navigator.clipboard.writeText(window.location.href);
-    // You could add a toast notification here
+    // There is no public URL for a thread inside the desktop app, so share the
+    // post text itself rather than the internal webview location.
+    navigator.clipboard
+      .writeText(`${thread.content}\n\n— @${thread.author.username}`)
+      .catch(() => {
+        // Clipboard access can be denied; sharing is best-effort.
+      });
   };
 
   const reportReasons = [
@@ -162,7 +167,7 @@ const ThreadDetails: React.FC<ThreadDetailsProps> = ({ thread, onBack }) => {
           </div>
 
           <div className="mb-4">
-            <p className="text-gray-800 leading-relaxed text-lg">
+            <p className="text-gray-800 leading-relaxed text-lg whitespace-pre-line">
               {thread.content}
             </p>
           </div>
@@ -358,7 +363,7 @@ const ThreadDetails: React.FC<ThreadDetailsProps> = ({ thread, onBack }) => {
 
       {/* Report Modal */}
       {showReportModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
           <div className="bg-white rounded-xl p-6 max-w-md w-full mx-4">
             <h3 className="text-lg font-semibold text-gray-900 mb-4">
               Report Post

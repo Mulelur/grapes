@@ -7,10 +7,9 @@ import {
   MoreHorizontal,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
-interface PostCardProps {
-  post: any;
+export interface Post {
   author: {
     name: string;
     username: string;
@@ -27,61 +26,63 @@ interface PostCardProps {
     shares: number;
   };
   tags?: Array<{ name: string; count: number }>;
-  Click: () => void;
-  onItemClick: () => void;
 }
 
-const PostCard: React.FC<PostCardProps> = ({
-  author,
-  content,
-  timestamp,
-  images,
-  stats,
-  tags,
-  Click,
-  post,
-  onItemClick,
-}) => {
-  console.log("post", post, Click, onItemClick);
+interface PostCardProps {
+  post: Post;
+  onClick?: (post: Post) => void;
+}
+
+const getInitials = (name: string) =>
+  name
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+
+const PostCard: React.FC<PostCardProps> = ({ post, onClick }) => {
+  const { author, content, timestamp, images, stats, tags } = post;
 
   return (
     <div
-      className="bg-white border border-gray-200 rounded-xl p-6 mb-4 hover:shadow-md transition-shadow"
-      onClick={() => Click(post)}
+      className={`bg-white border border-gray-200 rounded-xl p-6 mb-4 hover:shadow-md transition-shadow ${
+        onClick ? "cursor-pointer" : ""
+      }`}
+      onClick={() => onClick?.(post)}
     >
       {author && (
         <div className="flex items-start justify-between mb-4">
-          <div
-            className="flex gap-2 items-center space-x-3"
-            onClick={() => onItemClick("UserProfile")}
+          <Link
+            to="/user"
+            className="flex items-center gap-3"
+            onClick={(e) => e.stopPropagation()}
           >
-            <Link to="/user">
-              {" "}
-              <Avatar>
-                <AvatarImage src={author.avatar} />
-                <AvatarFallback>CN</AvatarFallback>
-              </Avatar>
-              <div>
-                <div className="flex items-center space-x-2">
-                  <span className="font-semibold text-gray-900">
-                    {author.name}
-                  </span>
-                  {author.verified && <span className="text-blue-500">✓</span>}
-                  <span className="text-gray-500">@{author.username}</span>
-                  <span className="text-gray-400">•</span>
-                  <span className="text-gray-500">{timestamp}</span>
-                </div>
-              </div>
-            </Link>
-          </div>
-          <button className="text-gray-400 hover:text-gray-600 transition-colors">
+            <Avatar>
+              <AvatarImage src={author.avatar} alt={author.name} />
+              <AvatarFallback>{getInitials(author.name)}</AvatarFallback>
+            </Avatar>
+            <div className="flex items-center space-x-2">
+              <span className="font-semibold text-gray-900">{author.name}</span>
+              {author.verified && <span className="text-blue-500">✓</span>}
+              <span className="text-gray-500">@{author.username}</span>
+              <span className="text-gray-400">•</span>
+              <span className="text-gray-500">{timestamp}</span>
+            </div>
+          </Link>
+          <button
+            className="text-gray-400 hover:text-gray-600 transition-colors"
+            onClick={(e) => e.stopPropagation()}
+          >
             <MoreHorizontal size={20} />
           </button>
         </div>
       )}
 
       <div className="mb-4">
-        <p className="text-gray-800 leading-relaxed">{content}</p>
+        <p className="text-gray-800 leading-relaxed whitespace-pre-line">
+          {content}
+        </p>
       </div>
 
       {tags && tags.length > 0 && (
