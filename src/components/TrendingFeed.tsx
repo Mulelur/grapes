@@ -17,7 +17,7 @@ interface TrendingFeedProps {
 
 const TrendingFeed: React.FC<TrendingFeedProps> = ({ timeframe, users }) => {
   return (
-    <div className="w-80 bg-white border-l border-gray-200 h-screen overflow-y-auto">
+    <aside className="hidden w-80 shrink-0 bg-white border-l border-gray-200 overflow-y-auto xl:block">
       <div className="p-6 border-b border-gray-100">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-semibold text-gray-900">
@@ -55,7 +55,7 @@ const TrendingFeed: React.FC<TrendingFeedProps> = ({ timeframe, users }) => {
           </div>
         ))}
       </div>
-    </div>
+    </aside>
   );
 };
 

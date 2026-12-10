@@ -9,7 +9,7 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
   const getPageTitle = (section: string) => {
     switch (section) {
       case "Home":
-        return "Welcome to nostr!";
+        return "Welcome to Grapes!";
       case "Reads":
         return "Your Reading List";
       case "Explore":
@@ -27,7 +27,7 @@ const Header: React.FC<HeaderProps> = ({ activeSection }) => {
       case "Settings":
         return "Settings";
       default:
-        return "Welcome to nostr!";
+        return "Welcome to Grapes!";
     }
   };
 
