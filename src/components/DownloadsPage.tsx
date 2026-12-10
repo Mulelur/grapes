@@ -57,7 +57,7 @@ const DownloadsPage: React.FC = () => {
             <h2 className="text-xl font-semibold text-gray-900">Downloads</h2>
           </div>
           <p className="text-gray-600">
-            Files you've downloaded from the platform
+            Files you’ve downloaded from the platform
           </p>
         </div>
 

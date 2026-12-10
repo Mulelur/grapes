@@ -121,7 +121,7 @@ const PremiumPage: React.FC = () => {
 
           <div className="mt-8 pt-8 border-t border-gray-200">
             <h4 className="text-lg font-semibold text-gray-900 mb-4">
-              What's included:
+              What’s included:
             </h4>
             <div className="grid md:grid-cols-2 gap-4">
               {[

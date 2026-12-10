@@ -115,7 +115,7 @@ const NotificationsPage: React.FC = () => {
                   </div>
                   {notification.content && (
                     <p className="text-gray-600 text-sm mt-1">
-                      "{notification.content}"
+                      “{notification.content}”
                     </p>
                   )}
                 </div>
@@ -134,7 +134,7 @@ const NotificationsPage: React.FC = () => {
               No notifications yet
             </h3>
             <p className="text-gray-500">
-              When you get notifications, they'll show up here
+              When you get notifications, they’ll show up here
             </p>
           </div>
         )}

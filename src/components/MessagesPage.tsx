@@ -1,5 +1,5 @@
 import React from "react";
-import { Mail, Search, MoreHorizontal } from "lucide-react";
+import { Mail, Search } from "lucide-react";
 
 const MessagesPage: React.FC = () => {
   const conversations = [

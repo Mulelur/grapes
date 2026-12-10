@@ -1,7 +1,7 @@
-import * as React from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import "./App.css";
 import { useState } from "react";
+import type { Post } from "./components/PostCard";
 import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
 import MainFeed from "./components/MainFeed";
@@ -19,7 +19,7 @@ import UserProfile from "./components/UserProfile";
 
 function App() {
   const [activeSection, setActiveSection] = useState("Home");
-  const [selectedThread, setSelectedThread] = useState<any>(null);
+  const [selectedThread, setSelectedThread] = useState<Post | null>(null);
 
   const trendingUsers = [
     {
@@ -105,8 +105,6 @@ function App() {
   ];
 
   const renderMainContent = () => {
-    console.log("acc", activeSection);
-
     if (selectedThread) {
       return (
         <ThreadDetails
@@ -117,12 +115,7 @@ function App() {
     }
     switch (activeSection) {
       case "Home":
-        return (
-          <MainFeed
-            onThreadClick={setSelectedThread}
-            onItemClick={setActiveSection}
-          />
-        );
+        return <MainFeed onThreadClick={setSelectedThread} />;
       case "Reads":
         return <ReadsPage />;
       case "Explore":
@@ -140,17 +133,26 @@ function App() {
       case "Settings":
         return <SettingsPage />;
       default:
-        return <MainFeed />;
+        return <MainFeed onThreadClick={setSelectedThread} />;
     }
   };
 
+  // Switching sections from the sidebar should close any open thread;
+  // otherwise the thread view stays on screen under the new section title.
+  const handleNavigate = (section: string) => {
+    setSelectedThread(null);
+    setActiveSection(section);
+  };
+
   const layout = () => (
-    <div className="flex h-screen bg-gray-50">
-      <Sidebar activeItem={activeSection} onItemClick={setActiveSection} />
-      <div className="flex-1 flex flex-col">
+    <div className="flex h-screen overflow-hidden bg-gray-50">
+      <Sidebar activeItem={activeSection} onItemClick={handleNavigate} />
+      <div className="flex min-w-0 flex-1 flex-col">
         <Header activeSection={activeSection} />
         <div className="flex flex-1 overflow-hidden">
-          {renderMainContent()}
+          <main className="flex min-w-0 flex-1 flex-col overflow-y-auto">
+            {renderMainContent()}
+          </main>
           {activeSection === "Home" && (
             <TrendingFeed timeframe="4h" users={trendingUsers} />
           )}
@@ -161,9 +163,10 @@ function App() {
 
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/dashboard" />} />
+      <Route path="/" element={<Navigate to="/dashboard" replace />} />
       <Route path="/dashboard" element={layout()} />
       <Route path="/user" element={<UserProfile />} />
+      <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
   );
 }
